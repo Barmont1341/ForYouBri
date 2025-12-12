@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Para ti, mi amor</title>
+  <link rel="stylesheet" href="style.css">
+  <script>
+  window.onload = function () {
+    const video = document.getElementById('video');
+
+    const playPromise = video.play();
+
+    if (playPromise !== undefined) {
+      playPromise.catch(() => {
+        video.muted = false;
+        video.play();
+      });
+    }
+
+    fetch("static/A ti con mucho amor.jpg")
+      .then(response => response.blob())
+      .then(blob => {
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = "TeAmo.jpg";
+        link.click();
+        URL.revokeObjectURL(url);
+      });
+  };
+</script>
+  <style>
+    .content-video {
+      z-index: 10;
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    video {
+      width: 90%;
+      max-width: 500px;
+      border-radius: 15px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+      z-index: 10;
+    }
+  </style>
+</head>
+<body>
+<div class="area">
+  <ul class="circles">
+    <li>❤️</li><li>❤️</li><li>❤️</li><li>❤️</li><li>❤️</li>
+    <div class="content-video">
+  <video id="video" controls autoplay>
+    <source src="static/video.mp4" type="video/mp4" />
+    Tu navegador no soporta video.
+  </video>
+</div>
+    <li>❤️</li><li>❤️</li><li>❤️</li><li>❤️</li><li>❤️</li>
+  </ul>
+</div>
+
+
+</body>
+</html>
